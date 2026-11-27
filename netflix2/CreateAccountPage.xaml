@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="netflix2.CreateAccountPage"
+             Title="CreateAccountPage">
+    <Grid
+        BackgroundColor="Black"
+        >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="{OnPlatform WinUI=.5*, Android=.5*}"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{OnPlatform WinUI=2*, Android=*}"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="{OnPlatform WinUI=2*, Android=5*}"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="{OnPlatform WinUI=2*, Android=5*}"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="{OnPlatform WinUI=2*, Android=*}"/>
+        </Grid.ColumnDefinitions>
+
+        <Label 
+            Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="5"
+            Text="CREATE ACCOUNT"
+            TextColor="Red"
+            FontSize="40"
+            FontAttributes="Bold"
+            FontFamily="Arial"
+            HorizontalTextAlignment="Center"
+            VerticalTextAlignment="Center"
+            />
+
+        <VerticalStackLayout
+            Grid.Row="2" Grid.Column="2"
+            Spacing="20"
+            >
+            <Label
+                Text="Login: "
+                FontFamily="Arial"
+                FontSize="15"
+                TextColor="White"
+                />
+            
+            <Entry
+                Placeholder="Twoj email"
+                BackgroundColor="#101010"
+                Text="{Binding Login}"
+                TextColor="White"
+                />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout
+            Grid.Row="2" Grid.Column="4"
+            Spacing="20"
+            >
+            <Label
+                Text="Nr. tel.: "
+                FontFamily="Arial"
+                FontSize="15"
+                TextColor="White"
+                />
+            
+            <Entry
+                Keyboard="Numeric"
+                Placeholder="00 000 000 000"
+                BackgroundColor="#101010"
+                Text="{Binding Number}"
+                TextColor="White"
+                />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout
+            Grid.Row="4" Grid.Column="2"
+            Spacing="20"
+            >
+            <Label
+                Text="Haslo: "
+                FontFamily="Arial"
+                FontSize="15"
+                TextColor="White"
+                />
+            
+            <Entry
+                Placeholder="Haslo"
+                BackgroundColor="#101010"
+                IsPassword="True"
+                Text="{Binding Password}"
+                TextColor="White"
+                />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout
+            Grid.Row="4" Grid.Column="4"
+            Spacing="20"
+            >
+            <Label
+                Text="Data ur.: "
+                FontFamily="Arial"
+                FontSize="15"
+                TextColor="White"
+                />
+            
+            <DatePicker
+                BackgroundColor="#101010"
+                TextColor="White"
+                Date="{Binding BirthDate}"
+                MinimumDate="01.01.2000"
+                />
+        </VerticalStackLayout>
+
+        <Button 
+             Grid.Row="6" Grid.Column="4"
+             BackgroundColor="Black"
+             BorderColor="White"
+             BorderWidth="1"
+             Text="WSTECZ"
+             TextColor="White"
+             FontFamily="Arial"
+             FontAttributes="Bold"
+             FontSize="{OnPlatform WinUI=15, Android=12}"
+             Clicked="BackToLoginPage_btn"
+            />
+        
+        <Button 
+            Grid.Row="6" Grid.Column="2"
+            BackgroundColor="Red"
+            BorderColor="Black"
+            BorderWidth="1"
+            LineBreakMode="WordWrap"
+            Text="{OnPlatform WinUI='UTWORZ KONTO', Android='UTWORZ&#10;KONTO'}"
+            FontFamily="Arial"
+            FontAttributes="Bold"
+            FontSize="{OnPlatform WinUI=15, Android=12}"
+            Clicked="CreateAccount_btn"
+            TextColor="Black"
+            />
+    </Grid>
+</ContentPage>

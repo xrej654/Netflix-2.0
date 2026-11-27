@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="netflix2.MenuPage"
+             Title="MenuPage">
+
+    <Grid 
+        BackgroundColor="Black"
+        >
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="{OnPlatform WinUI=*, Android=.5*}"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="{OnPlatform WinUI=*, Android=.5*}"/>
+            <RowDefinition Height="0.8*"/>
+            <RowDefinition Height="0.5*"/>
+            <RowDefinition Height="{OnPlatform WinUI=7*, Android=8*}"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{OnPlatform WinUI=*, Android=*}"/>
+            <ColumnDefinition Width="{OnPlatform WinUI=4.5*, Android=2*}"/>
+            <ColumnDefinition Width="{OnPlatform WinUI=0.6*, Android=1.5*}"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+
+        <Label
+            Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2"
+            Text="NETFLIX 2"
+            TextColor="Red"
+            HorizontalTextAlignment="Start"
+            VerticalTextAlignment="Center"
+            FontAttributes="Bold"
+            FontFamily="Arial"
+            FontSize="{OnPlatform WinUI=50, Android=40}"
+            />
+        
+        <AbsoluteLayout
+            Grid.Row="0"
+            Grid.Column="0"
+            Grid.RowSpan="7"
+            Grid.ColumnSpan="4"
+            >
+            <BoxView
+                Background="White"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0.03,0.03 ,0.05, 0.015', Android='0.025,0.04 ,0.075, 0.0075'}"
+                CornerRadius="100"
+                />
+
+            <BoxView
+                Background="White"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0.03,0.055 ,0.05, 0.015', Android='0.025,0.05 ,0.075, 0.0075'}"
+                CornerRadius="100"
+                />
+
+            <BoxView
+                Background="White"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0.03,0.08 ,0.05, 0.015', Android='0.025,0.06 ,0.075, 0.0075'}"
+                CornerRadius="100"
+                />
+
+            <Button
+                Background="Transparent"
+                Clicked="ShowMenuNavigation_btn"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0.0275,0.025,0.055,0.08', Android='0.02,0.035,0.085,0.035'}"
+                CornerRadius="0"
+                />
+
+            <VerticalStackLayout
+                x:Name="navigationMenu" IsVisible="False"
+                BackgroundColor="#151515"
+                AbsoluteLayout.LayoutFlags="SizeProportional"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0,0,0.15,1', Android='0,0,.25,1'}"
+                Spacing="15"
+                >
+                <Button
+                    BackgroundColor="Transparent"
+                    Text="KONTO"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontFamily="Arial"
+                    FontSize="{OnPlatform WinUI=20, Android=15}"
+                    Clicked="AccountPage_btn"
+                    />
+
+                <Button
+                    BackgroundColor="Transparent"
+                    Text="POBRANE"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontFamily="Arial"
+                    FontSize="{OnPlatform WinUI=20, Android=15}"
+                    Clicked="DownloadPage_btn"
+                    />
+
+                <Button
+                    BackgroundColor="Transparent"
+                    Text="PREMIERY"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontFamily="Arial"
+                    FontSize="{OnPlatform WinUI=20, Android=15}"
+                    Clicked="PremirePage_btn"
+                    />
+
+                <Button
+                    BackgroundColor="Transparent"
+                    Text="DODAJ FILM"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontFamily="Arial"
+                    FontSize="{OnPlatform WinUI=20, Android=15}"
+                    Clicked="ShowPopupAddMovie"
+                    IsVisible="{Binding IsAdmin}"
+                    />
+
+                <Button
+                    BackgroundColor="Transparent"
+                    Text="WYLOGUJ"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    FontFamily="Arial"
+                    FontSize="{OnPlatform WinUI=20, Android=15}"
+                    Clicked="Logout_btn"
+                    />
+            </VerticalStackLayout>
+
+            <Button
+                x:Name="navigationMenuClosingBtn"
+                IsVisible="False"
+                BackgroundColor="Transparent"
+                Text="WROC"
+                TextColor="White"
+                FontAttributes="Bold"
+                FontFamily="Arial"
+                FontSize="{OnPlatform WinUI=20, Android=15}"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0,0.95,.15,.1', Android='0,.95,.25,.25'}"
+                Clicked="HideNavigationMenu_btn"
+                />
+        </AbsoluteLayout>
+
+        <ScrollView
+            Grid.Row="2" Grid.Column="1"  Grid.ColumnSpan="2"
+            Orientation="Horizontal"
+            HorizontalOptions="Fill"
+            >
+            <HorizontalStackLayout x:Name="genreStackLayout" Spacing="30"/>
+        </ScrollView>
+
+        <Button
+            Grid.Row="4" Grid.Column="2"
+            Text="FILTRUJ"
+            TextColor="Black"
+            BackgroundColor="Red"
+            BorderColor="Black"
+            BorderWidth="1"
+            FontFamily="Arial"
+            FontAttributes="Bold"
+            Clicked="FiltrFilms_btn"
+            />
+
+        <ScrollView
+            Grid.Row="6" Grid.Column="1"  Grid.ColumnSpan="2"
+            >
+            <VerticalStackLayout x:Name="filmStackLayout"/>
+        </ScrollView>
+    </Grid>
+</ContentPage>

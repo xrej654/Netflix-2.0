@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="netflix2.FilterPopup"
+    BackgroundColor="Black">
+
+    <VerticalStackLayout
+        Padding="25"
+        BackgroundColor="Black">
+
+        <Label
+            Text="{Binding SliderRatingText}"
+            TextColor="White"
+            />
+        
+        <Slider
+            Maximum="5"
+            x:Name="RatingSlider"
+            ValueChanged="RoundValue"
+            />
+
+        <Button
+            Text="ZAMKNIJ"
+            Clicked="SendFilters"
+            Background="Red"
+            TextColor="Black"
+            FontAttributes="Bold"
+            BorderColor="Black"
+            BorderWidth="1"
+            />
+    </VerticalStackLayout>
+</toolkit:Popup>

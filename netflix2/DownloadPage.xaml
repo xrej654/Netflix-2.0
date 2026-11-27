@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="netflix2.DownloadPage"
+             Title="DownloadPage">
+
+    <Grid BackgroundColor="Black">
+        <Grid.RowDefinitions>
+            <RowDefinition Height=".5*"/>
+            <RowDefinition Height="5*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="{OnPlatform WinUI=6*, Android=4.5*}"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <AbsoluteLayout 
+            Grid.Column="0" Grid.Row="0"
+            VerticalOptions="Center"
+            >
+            <Image
+                Source="arrow_test.png"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0.2,0.2,0.4,1', Android='0.3,0.3,0.6,1'}"
+                Aspect="AspectFit"
+                />
+
+            <Button 
+                BackgroundColor="Transparent"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0.2,0.2,0.4,1', Android='0.3,0.3,0.6,1'}"
+                CornerRadius="0"
+                Clicked="BackToMenuPage_btn"
+                />
+        </AbsoluteLayout>
+
+        <Label
+            Grid.Row="0" Grid.Column="1"
+            Text="POBRANE"
+            TextColor="Red"
+            FontAttributes="Bold"
+            FontFamily="Arial"
+            FontSize="{OnPlatform WinUI=45, Android=30}"
+            VerticalTextAlignment="Center"
+            />
+
+        <ScrollView Grid.Column="1" Grid.Row="1">
+            <VerticalStackLayout  x:Name="downloadStackLayout">
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

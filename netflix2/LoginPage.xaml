@@ -1,0 +1,120 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="netflix2.LoginPage">
+
+    <ScrollView>
+        <Grid
+            BackgroundColor="Black"
+            >
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1.25*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="3*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Label 
+                Grid.Row="0" Grid.Column="1"
+                Text="NETFLIX 2"
+                TextColor="Red"
+                FontSize="40"
+                FontAttributes="Bold"
+                FontFamily="Arial"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center"
+                />
+
+            <VerticalStackLayout
+                Grid.Row="1" Grid.Column="1"
+                Spacing="20"
+                >
+                <Label
+                    Text="Login: "
+                    FontFamily="Arial"
+                    FontSize="15"
+                    TextColor="White"
+                    />
+
+                <Entry
+                    Placeholder="Email"
+                    BackgroundColor="#101010"
+                    Text="{Binding Login}"
+                    TextColor="White"
+                    />
+                
+                <Label
+                    Text="Haslo: "
+                    FontFamily="Arial"
+                    FontSize="15"
+                    TextColor="White"
+                    />
+
+                <Entry
+                    Placeholder="Haslo"
+                    BackgroundColor="#101010"
+                    IsPassword="True"
+                    Text="{Binding Password}"
+                    TextColor="White"
+                    />
+
+                <Button
+                    BackgroundColor="Transparent"
+                    Text="Nie pamietam hasla"
+                    TextColor="DarkRed"
+                    FontAttributes="Italic"
+                    Clicked="PasswordReset_btn"
+                    />
+            </VerticalStackLayout>
+
+            <Grid
+                Grid.Row="3" Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="{OnPlatform WinUI=*, Android=*}"/>
+                    <RowDefinition Height="{OnPlatform WinUI=2*, Android=1.5*}"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="{OnPlatform WinUI=2*, Android=5*}"/>
+                    <ColumnDefinition Width="{OnPlatform WinUI=3*, Android=*}"/>
+                    <ColumnDefinition Width="{OnPlatform WinUI=2*, Android=5*}"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button 
+                    Grid.Row="1" Grid.Column="1"
+                    BackgroundColor="Red"
+                    BorderColor="Black"
+                    BorderWidth="1"
+                    LineBreakMode="WordWrap"
+                    Text="{OnPlatform WinUI='UTWORZ KONTO', Android='UTWORZ&#10;KONTO'}"
+                    FontFamily="Arial"
+                    FontAttributes="Bold"
+                    FontSize="{OnPlatform WinUI=15, Android=12}"
+                    Clicked="CreateAccount_btn"
+                    TextColor="Black"
+                    />
+
+                <Button 
+                    Grid.Row="1" Grid.Column="3"
+                    BackgroundColor="Black"
+                    BorderColor="White"
+                    BorderWidth="1"
+                    Text="ZALOGUJ"
+                    TextColor="White"
+                    FontFamily="Arial"
+                    FontAttributes="Bold"
+                    FontSize="{OnPlatform WinUI=15, Android=12}"
+                    Clicked="GoToMenuPage_btn"
+                    />
+            </Grid>
+        </Grid>
+    </ScrollView>
+
+</ContentPage>

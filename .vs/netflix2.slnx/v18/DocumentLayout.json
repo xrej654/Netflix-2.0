@@ -1,0 +1,54 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "E:\\netflix2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{4188874A-A30D-6EF9-3BD2-A6203BE566EC}|netflix2\\netflix2.csproj|e:\\netflix2\\netflix2\\menupage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4188874A-A30D-6EF9-3BD2-A6203BE566EC}|netflix2\\netflix2.csproj|solutionrelative:netflix2\\menupage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4188874A-A30D-6EF9-3BD2-A6203BE566EC}|netflix2\\netflix2.csproj|e:\\netflix2\\netflix2\\premirepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4188874A-A30D-6EF9-3BD2-A6203BE566EC}|netflix2\\netflix2.csproj|solutionrelative:netflix2\\premirepage.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MenuPage.xaml.cs",
+              "DocumentMoniker": "E:\\netflix2\\netflix2\\MenuPage.xaml.cs",
+              "RelativeDocumentMoniker": "netflix2\\MenuPage.xaml.cs",
+              "ToolTip": "E:\\netflix2\\netflix2\\MenuPage.xaml.cs",
+              "RelativeToolTip": "netflix2\\MenuPage.xaml.cs",
+              "ViewState": "AgIAAB4AAAAAAAAAAAAowCYAAAAqAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T11:52:11.533Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "PremirePage.xaml.cs",
+              "DocumentMoniker": "E:\\netflix2\\netflix2\\PremirePage.xaml.cs",
+              "RelativeDocumentMoniker": "netflix2\\PremirePage.xaml.cs",
+              "ToolTip": "E:\\netflix2\\netflix2\\PremirePage.xaml.cs",
+              "RelativeToolTip": "netflix2\\PremirePage.xaml.cs",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAwwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-25T11:51:46.864Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

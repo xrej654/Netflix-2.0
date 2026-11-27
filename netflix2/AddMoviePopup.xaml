@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<toolkit:Popup
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    x:Class="netflix2.AddMoviePopup"
+    BackgroundColor="Black">
+
+    <ScrollView
+        >
+        <VerticalStackLayout
+            Padding="25"
+            Spacing="25"
+            BackgroundColor="Black">
+
+            <Label
+                Text="Tytul:"
+                TextColor="White"/>
+
+            <Entry
+                Placeholder="Tytul filmu"
+                BackgroundColor="#101010"
+                Text="{Binding Title}"
+                TextColor="White"
+                />
+
+            <Label
+                Text="Image:"
+                TextColor="White"/>
+
+            <Entry
+                Placeholder="Nazwa pliku zdjecia"
+                BackgroundColor="#101010"
+                Text="{Binding ImagePath}"
+                TextColor="White"
+                />
+
+            <Label
+                Text="Description:"
+                TextColor="White"/>
+
+            <Editor
+                BackgroundColor="#101010"
+                Text="{Binding Description}"
+                TextColor="White"
+                HeightRequest="{OnPlatform WinUI=300, Android= 150}"
+                />
+        
+            <Label
+                Text=""
+                TextColor="White"
+                x:Name="SliderText"
+                />
+
+            <Slider
+                Maximum="5"
+                x:Name="RatingSlider"
+                ValueChanged="RoundValue"
+                />
+
+            <HorizontalStackLayout
+                Spacing="25">
+                <CheckBox
+                    IsChecked="{Binding IsPremiere}"
+                    />
+
+                <Label
+                    Text="Premiera"
+                    TextColor="White"
+                    VerticalTextAlignment="Center"
+                    />
+            </HorizontalStackLayout>
+
+            <DatePicker
+                IsVisible="{Binding IsPremiere}"
+                Date="{Binding PremiereDate}"
+                MinimumDate="{Binding TodaysDate}"
+                TextColor="White"
+                />
+
+            <Picker
+                Title="Wybierz kategorie"
+                x:Name="gernrePicker"
+                SelectedIndexChanged="SetGenreID"
+                TextColor="White"
+                />
+
+            <Button
+                BackgroundColor="Red"
+                BorderColor="Black"
+                BorderWidth="1"
+                Text="DODAJ"
+                FontAttributes="Bold"
+                TextColor="Black"
+                Clicked="AddMovie"
+                />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</toolkit:Popup>

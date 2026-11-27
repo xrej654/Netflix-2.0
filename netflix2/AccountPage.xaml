@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="netflix2.AccountPage"
+             Title="AccountPage">
+    <Grid BackgroundColor="Black">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="{OnPlatform WinUI=0.5*, Android=1.5*}"/>
+            <RowDefinition Height="{OnPlatform WinUI=*, Android=4.5*}"/>
+            <RowDefinition Height="{OnPlatform WinUI=*, Android=4.5*}"/>
+            <RowDefinition Height="{OnPlatform WinUI=*, Android=4.5*}"/>
+            <RowDefinition Height="{OnPlatform WinUI=*, Android=4.5*}"/>
+            <RowDefinition Height="{OnPlatform WinUI=.5*, Android=2*}"/>
+            <RowDefinition Height="{OnPlatform WinUI=.5*, Android=3*}"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="{OnPlatform WinUI=6*, Android=4.5*}"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <AbsoluteLayout 
+            Grid.Column="0" Grid.Row="0"
+            VerticalOptions="Center"
+            >
+            <Image
+                Source="arrow_test.png"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0.2,0.2,0.4,1', Android='0.3,0.3,0.6,1'}"
+                Aspect="AspectFit"
+                />
+
+            <Button 
+                BackgroundColor="Transparent"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds="{OnPlatform WinUI='0.2,0.2,0.4,1', Android='0.3,0.3,0.6,1'}"
+                CornerRadius="0"
+                Clicked="BackToMenuPage_btn"
+                />
+        </AbsoluteLayout>
+
+        <Label
+            Grid.Row="0" Grid.Column="1"
+            Text="KONTO"
+            TextColor="Red"
+            FontAttributes="Bold"
+            FontFamily="Arial"
+            FontSize="{OnPlatform WinUI=45, Android=30}"
+            VerticalTextAlignment="Center"
+            />
+
+        <VerticalStackLayout 
+            Grid.Column="1" Grid.Row="1"
+            Spacing="20"
+            >
+            <Label
+                Text="Login: "
+                TextColor="White"
+                FontFamily="Arial"
+                FontSize="{OnPlatform WinUI=20, Android=15}"
+                />
+
+            <Entry
+                BackgroundColor="#101010"
+                Placeholder="Login"
+                Text="{Binding Login}"
+                TextColor="White"
+                />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout 
+            Grid.Column="1" Grid.Row="2"
+            Spacing="20"
+            >
+            <Label
+                Text="Haslo: "
+                TextColor="White"
+                FontFamily="Arial"
+                FontSize="{OnPlatform WinUI=20, Android=15}"
+                />
+
+            <Entry
+                BackgroundColor="#101010"
+                Placeholder="Halso"
+                IsPassword="True"
+                Text="{Binding Password}"
+                TextColor="White"
+                />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout 
+            Grid.Column="1" Grid.Row="3"
+            Spacing="20"
+            >
+            <Label
+                Text="Nr. tel.: "
+                TextColor="White"
+                FontFamily="Arial"
+                FontSize="{OnPlatform WinUI=20, Android=15}"
+                />
+
+            <Entry
+                Keyboard="Numeric"
+                Placeholder="00 000 000 000"
+                BackgroundColor="#101010"
+                Text="{Binding Number}"
+                TextColor="White"
+                />
+        </VerticalStackLayout>
+
+        <VerticalStackLayout 
+            Grid.Column="1" Grid.Row="4"
+            Spacing="20"
+            >
+            <Label
+                Text="Data ur.: "
+                TextColor="White"
+                FontFamily="Arial"
+                FontSize="{OnPlatform WinUI=20, Android=15}"
+                />
+
+            <DatePicker
+                BackgroundColor="#101010"
+                TextColor="White"
+                Date="{Binding BirthDate}"
+                MinimumDate="01.01.2000"
+                />
+        </VerticalStackLayout>
+
+        <Button
+            Grid.Row="5" Grid.Column="1"
+            Text="ZMIEN DANE"
+            FontFamily="Arial"
+            FontAttributes="Bold"
+            FontSize="35"
+            BackgroundColor="Red"
+            BorderColor="Black"
+            BorderWidth="1"
+            Clicked="ChangeAcoountData_btn"
+            TextColor="Black"
+            />
+    </Grid>
+</ContentPage>
